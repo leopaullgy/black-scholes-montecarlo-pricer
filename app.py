@@ -8,7 +8,7 @@ from scipy.stats import norm
 st.set_page_config(page_title="Quant Option Analytics", layout="wide")
 
 st.title("📈 Advanced Options Pricing & Risk Analytics Engine")
-st.caption("Developed by **ESTP Paris & Paris Dauphine-PSL** Student | Black-Scholes & Monte Carlo Engine")
+st.caption("Developed by Léo-Paul Legeay, **ESTP Paris & Paris Dauphine-PSL** Student and candidate for first year of master 203 | Black-Scholes & Monte Carlo Engine")
 
 # --- SIDEBAR : PARAMÈTRES DU MARCHÉ ---
 st.sidebar.header("🕹️ Market Inputs")
