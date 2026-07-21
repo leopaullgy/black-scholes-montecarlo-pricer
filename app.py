@@ -7,11 +7,11 @@ from scipy.stats import norm
 # Configuration de la page Streamlit
 st.set_page_config(page_title="Quant Option Analytics", layout="wide")
 
-st.title("📈 Advanced Options Pricing & Risk Analytics Engine")
+st.title("Advanced Options Pricing & Risk Analytics Engine")
 st.caption("Developed by Léo-Paul Legeay, **ESTP Paris & Paris Dauphine-PSL** Student and candidate for first year of master 203 | Black-Scholes & Monte Carlo Engine")
 
 # --- SIDEBAR : PARAMÈTRES DU MARCHÉ ---
-st.sidebar.header("🕹️ Market Inputs")
+st.sidebar.header("Market Inputs")
 S0 = st.sidebar.number_input("Underlying Price ($S_0$)", value=100.0, step=1.0)
 K = st.sidebar.number_input("Strike Price ($K$)", value=100.0, step=1.0)
 T = st.sidebar.slider("Maturity $T$ (Years)", min_value=0.05, max_value=3.0, value=1.0, step=0.05)
@@ -50,13 +50,13 @@ metrics = bs_analytics(S0, K, T, r, sigma)
 df_metrics = pd.DataFrame(metrics, index=["Price ($)", "Delta (Δ)", "Gamma (Γ)", "Vega (V)", "Theta (Θ / day)", "Rho (ρ)"])
 
 # --- TABLEAU ET KPIS ---
-st.subheader("📊 Option Valuation & Greeks Summary")
+st.subheader("Option Valuation & Greeks Summary")
 st.dataframe(df_metrics.style.format("{:.4f}").highlight_max(axis=1, color="#e6f2ff"), use_container_width=True)
 
 st.markdown("---")
 
 # --- ONGLETS : ANANLYTICS DÉTAILLÉS ---
-tab1, tab2, tab3 = st.tabs(["📈 Greeks Profiles", "🎲 Monte Carlo Simulation", "🧊 3D Volatility Surface"])
+tab1, tab2, tab3 = st.tabs(["Greeks Profiles", "Monte Carlo Simulation", "3D Volatility Surface"])
 
 # --- TAB 1 : DYNAMIQUE DES GRECQUES ---
 with tab1:
